@@ -28,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
   ];
 
   final List<String> titles = [
-    "Swipe",
+    "Nearby",
     "Discover",
     "Live",
     "Chats",
