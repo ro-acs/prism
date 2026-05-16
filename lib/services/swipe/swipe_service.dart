@@ -11,15 +11,20 @@ class SwipeService {
   // =========================
   // GET USERS (FIXED)
   // =========================
-  Future<List<SwipeUser>> getUsers() async {
+  Future<List<SwipeUser>> getUsers(String currentUid) async {
     final snapshot = await _db.collection('users').get();
 
-    final users = snapshot.docs
-        .map((doc) => SwipeUser.fromMap(doc.data()))
-        .where((user) => user.uid != uid)
-        .toList();
+    return snapshot.docs.where((doc) {
+      final data = doc.data();
 
-    return users;
+      // SAFE UID CHECK (supports both formats)
+      final uidFromField = data['uid'];
+      final docId = doc.id;
+
+      return uidFromField != currentUid && docId != currentUid;
+    }).map((doc) {
+      return SwipeUser.fromMap(doc.data());
+    }).toList();
   }
 
   // =========================
